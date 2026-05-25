@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<!--
+  Genesis Red Light — Trial Funnel Creative Mockup
+  STANDALONE / ISOLATED. All styles are scoped inline in this file's <style> block.
+  It does NOT import index.css or index.js and shares no IDs/handlers with the
+  client-report app. Safe to open or delete without affecting other pages.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Genesis Red Light — Trial Funnel Creative Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ---- scoped reset (only affects elements inside .tfm-root) ---- */
+  .tfm-root *, .tfm-root *::before, .tfm-root *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .tfm-root {
+    --bg: #0a0608;
+    --panel: #140d10;
+    --card: #1c1216;
+    --line: #2c1c22;
+    --red: #ff2d4f;
+    --red-soft: #ff5c74;
+    --glow: rgba(255,45,79,0.55);
+    --text: #f5eef0;
+    --muted: #9a8b90;
+    --fb: #1877f2;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: radial-gradient(1200px 600px at 50% -10%, #2a0d16 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+  }
+
+  /* ---------- page header ---------- */
+  .tfm-head { max-width: 1180px; margin: 0 auto 14px; }
+  .tfm-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--red-soft); font-weight: 600; margin-bottom: 12px;
+  }
+  .tfm-kicker::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px 2px var(--glow); }
+  .tfm-head h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+  .tfm-head h1 span { color: var(--red); }
+  .tfm-head p { color: var(--muted); margin-top: 12px; max-width: 720px; font-size: 15px; line-height: 1.6; }
+  .tfm-note {
+    max-width: 1180px; margin: 18px auto 36px; font-size: 12.5px; color: var(--muted);
+    background: var(--panel); border: 1px dashed var(--line); border-radius: 12px; padding: 12px 16px;
+  }
+  .tfm-note b { color: var(--red-soft); }
+
+  .tfm-section-label {
+    max-width: 1180px; margin: 44px auto 20px; font-size: 13px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted); font-weight: 600;
+    border-bottom: 1px solid var(--line); padding-bottom: 10px;
+  }
+
+  /* ---------- ad grid ---------- */
+  .tfm-grid {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 26px;
+  }
+
+  /* ---------- phone / feed ad card ---------- */
+  .ad {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.8);
+    display: flex; flex-direction: column;
+  }
+  .ad-tag {
+    font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+    color: var(--red-soft); padding: 12px 14px 0;
+  }
+  .ad-fbhead { display: flex; align-items: center; gap: 10px; padding: 8px 14px 10px; }
+  .ad-avatar {
+    width: 38px; height: 38px; border-radius: 50%; flex: 0 0 38px;
+    background: radial-gradient(circle at 35% 30%, var(--red-soft), #7a0c1d);
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; color: #fff;
+    box-shadow: 0 0 14px 1px var(--glow);
+  }
+  .ad-who { line-height: 1.3; }
+  .ad-who b { font-size: 13.5px; }
+  .ad-who small { display: block; color: var(--muted); font-size: 11px; }
+  .ad-primary { font-size: 13.5px; line-height: 1.5; padding: 0 14px 12px; color: #efe6e9; }
+  .ad-primary .hl { color: var(--red-soft); font-weight: 600; }
+
+  /* ---------- creative (1:1 media area) ---------- */
+  .ad-media {
+    position: relative; aspect-ratio: 1/1; background:
+      radial-gradient(120% 90% at 50% 0%, #3a0f1b 0%, #11080c 70%);
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .ad-media .scanlines {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.25;
+    background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,45,79,0.08) 3px 4px);
+  }
+
+  /* silhouettes */
+  .silo-stage { display: flex; align-items: flex-end; justify-content: center; gap: 26px; width: 100%; height: 100%; padding: 26px 16px 18px; }
+  .silo { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .silo svg { height: 200px; width: auto; filter: drop-shadow(0 0 16px var(--glow)); }
+  .silo .fill-before { fill: #5a2230; }
+  .silo .fill-after { fill: url(#redgrad); }
+  .silo-cap { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .silo-cap.after { color: var(--red-soft); }
+  .silo-divider { align-self: center; text-align: center; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; }
+  .silo-divider span { display:block; font-size: 22px; color: var(--text); }
+  .tag-loss {
+    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+    background: var(--red); color: #fff; font-weight: 700; font-size: 12px;
+    padding: 6px 12px; border-radius: 999px; box-shadow: 0 0 18px 2px var(--glow); white-space: nowrap;
+  }
+
+  /* big stat creatives */
+  .stat-creative { text-align: center; padding: 24px; width: 100%; }
+  .stat-creative .lbl { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .bigrow { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 10px 0; }
+  .bignum { font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .bignum.old { color: #6c4450; text-decoration: line-through; text-decoration-thickness: 4px; }
+  .bignum.new { color: var(--red); text-shadow: 0 0 24px var(--glow); }
+  .arrow { font-size: 30px; color: var(--red-soft); }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* scale vs scan */
+  .vs-wrap { width: 100%; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .vs-row { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .vs-row .ic { font-size: 22px; }
+  .vs-row .txt { flex: 1; }
+  .vs-row .txt b { display: block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .vs-row .val { font-size: 18px; font-weight: 700; }
+  .vs-row.bad { opacity: 0.7; }
+  .vs-row.bad .val { color: #b98; }
+  .vs-row.good { border-color: var(--red); box-shadow: 0 0 18px -6px var(--glow); }
+  .vs-row.good .val { color: var(--red-soft); }
+
+  /* plain text creative */
+  .text-creative { text-align: center; padding: 28px; }
+  .text-creative .killer { font-size: 28px; font-weight: 800; line-height: 1.12; letter-spacing: -0.01em; }
+  .text-creative .killer em { color: var(--red); font-style: normal; }
+  .text-creative .timer {
+    margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px; font-weight: 600; color: var(--text); background: rgba(255,45,79,0.12);
+    border: 1px solid var(--red); padding: 7px 14px; border-radius: 999px;
+  }
+
+  /* offer creative */
+  .offer-creative { text-align: center; padding: 26px; width: 100%; }
+  .offer-creative .ribbon { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red-soft); font-weight: 700; }
+  .offer-creative .deal { font-size: 30px; font-weight: 800; line-height: 1.15; margin: 10px 0; }
+  .offer-creative .deal u { text-decoration-color: var(--red); }
+  .offer-creative .free { color: var(--red); text-shadow: 0 0 22px var(--glow); }
+  .offer-creative .strike { color: var(--muted); font-size: 14px; }
+  .offer-creative .strike s { color: #6c4450; }
+
+  /* mini dashboard creative */
+  .dash { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 22px; width: 100%; }
+  .dash .cell { background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 12px; padding: 12px; text-align: center; }
+  .dash .cell .k { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .dash .cell .v { font-size: 24px; font-weight: 800; margin-top: 4px; }
+  .dash .cell .v.red { color: var(--red); }
+  .gauge {
+    width: 84px; height: 42px; margin: 4px auto 0; position: relative; overflow: hidden;
+  }
+  .gauge::before {
+    content: ""; position: absolute; inset: 0; border-radius: 84px 84px 0 0;
+    background: conic-gradient(from 270deg at 50% 100%, #3aa655 0deg, #e7c64a 60deg, var(--red) 120deg, #2a1a1f 120deg 180deg);
+    -webkit-mask: radial-gradient(circle at 50% 100%, transparent 26px, #000 27px);
+            mask: radial-gradient(circle at 50% 100%, transparent 26px, #000 27px);
+  }
+  .gauge .needle { position: absolute; bottom: 0; left: 50%; width: 2px; height: 38px; background: var(--text); transform-origin: bottom center; transform: rotate(28deg); }
+
+  /* ---------- ad footer (headline + CTA) ---------- */
+  .ad-foot { background: #0f0a0c; }
+  .ad-headbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .ad-headbar .dom { font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .ad-headbar .hd { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+  .ad-cta {
+    background: var(--fb); color: #fff; border: 0; font-family: inherit; font-weight: 600;
+    font-size: 13px; padding: 8px 16px; border-radius: 8px; white-space: nowrap; cursor: pointer;
+  }
+  .ad-actions { display: flex; gap: 18px; padding: 9px 14px 12px; color: var(--muted); font-size: 12px; }
+  .ad-actions span { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* ---------- landing page concept ---------- */
+  .lp {
+    max-width: 1180px; margin: 0 auto; background: linear-gradient(180deg, #160d11, #0d080a);
+    border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+  }
+  .lp-nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 26px; border-bottom: 1px solid var(--line); }
+  .lp-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.02em; }
+  .lp-brand .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--red); box-shadow: 0 0 14px 2px var(--glow); }
+  .lp-nav .lp-navcta { font-size: 13px; font-weight: 600; color: var(--red-soft); border: 1px solid var(--red); padding: 7px 14px; border-radius: 999px; }
+  .lp-hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 30px; padding: 40px 30px; align-items: center; }
+  .lp-hero .eyebrow { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red-soft); font-weight: 600; }
+  .lp-hero h2 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; margin: 12px 0 14px; }
+  .lp-hero h2 em { color: var(--red); font-style: normal; }
+  .lp-hero p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+  .lp-checks { list-style: none; margin: 18px 0 22px; display: grid; gap: 9px; }
+  .lp-checks li { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .lp-checks li::before { content: "✓"; color: #fff; background: var(--red); width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex: 0 0 20px; box-shadow: 0 0 12px -2px var(--glow); }
+  .lp-buttons { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .lp-primary { background: var(--red); color: #fff; border: 0; font-family: inherit; font-weight: 700; font-size: 15px; padding: 14px 26px; border-radius: 12px; cursor: pointer; box-shadow: 0 12px 30px -8px var(--glow); }
+  .lp-trust { font-size: 12px; color: var(--muted); }
+  .lp-trust b { color: var(--text); }
+
+  .lp-visual { background: radial-gradient(110% 90% at 50% 0%, #3a0f1b, #0d080a 72%); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .lp-visual .vtitle { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 8px; }
+  .lp-silo { display: flex; align-items: flex-end; justify-content: center; gap: 22px; }
+  .lp-silo svg { height: 175px; filter: drop-shadow(0 0 16px var(--glow)); }
+  .lp-metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 16px; }
+  .lp-metrics .m { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; }
+  .lp-metrics .m .mv { font-size: 19px; font-weight: 800; color: var(--red-soft); }
+  .lp-metrics .m .ml { font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+  .lp-badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 0 30px 36px; }
+  .lp-badges .b { font-size: 11.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; }
+  .lp-badges .b b { color: var(--text); }
+
+  @media (max-width: 760px) {
+    .lp-hero { grid-template-columns: 1fr; }
+  }
+
+  .tfm-foot { max-width: 1180px; margin: 50px auto 0; color: var(--muted); font-size: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="tfm-root">
+
+  <!-- reusable SVG defs + silhouette symbol -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="redgrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ff5c74"/>
+        <stop offset="100%" stop-color="#c20f29"/>
+      </linearGradient>
+      <symbol id="bodyfig" viewBox="0 0 100 150">
+        <circle cx="50" cy="16" r="10"/>
+        <rect x="46" y="25" width="8" height="7"/>
+        <path d="M40,30 C32,32 30,44 33,56 C34,62 36,64 43,66 L43,140 C43,144 49,144 49,140 L50,80 C50,77 50,77 51,80 L51,140 C51,144 57,144 57,140 L57,66 C64,64 66,62 67,56 C70,44 68,32 60,30 C55,28 45,28 40,30 Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="tfm-head">
+    <div class="tfm-kicker">Trial Funnel · Creative Mockup</div>
+    <h1>Genesis <span>Red Light</span> — Ad Creative Concepts</h1>
+    <p>Seven scroll-stopping ad directions for the trial funnel, all built around the one thing a panel company can never show: a <b>measurable, visible body transformation</b> from your Styku 3D scan report. Sell the measurement, not the vibe.</p>
+  </header>
+
+  <div class="tfm-note">
+    <b>Mockup only.</b> Visuals are CSS/SVG placeholders to show concept, layout, and copy direction — not final art. The trial offer shown (<b>Free first session + 3D body scan</b>) is a placeholder; swap in your real offer and I'll lock the copy. This file is fully isolated from <b>index.html / index.css / index.js</b>.
+  </div>
+
+  <div class="tfm-section-label">Facebook / Instagram feed ad concepts</div>
+  <div class="tfm-grid">
+
+    <!-- 1. 3D SCAN REVEAL -->
+    <article class="ad">
+      <div class="ad-tag">Concept 1 · 3D Scan Reveal</div>
+      <div class="ad-fbhead">
+        <div class="ad-avatar">G</div>
+        <div class="ad-who"><b>Genesis Red Light</b><small>Sponsored · &#127757;</small></div>
+      </div>
+      <div class="ad-primary">This isn't a filter. <span class="hl">It's her actual 6-week red light scan.</span> See the inches your scale can't.</div>
+      <div class="ad-media">
+        <div class="scanlines"></div>
+        <div class="silo-stage">
+          <div class="silo">
+            <svg viewBox="0 0 100 150" style="transform: scaleX(1.22); transform-origin: bottom center;"><use href="#bodyfig" class="fill-before"/></svg>
+            <span class="silo-cap">Before</span>
+          </div>
+          <div class="silo-divider">6 WK<span>&rarr;</span></div>
+          <div class="silo">
+            <svg viewBox="0 0 100 150"><use href="#bodyfig" class="fill-after"/></svg>
+            <span class="silo-cap after">After</span>
+          </div>
+        </div>
+        <div class="tag-loss">&minus;4.2 in waist · &minus;6 lb fat</div>
+      </div>
+      <div class="ad-foot">
+        <div class="ad-headbar">
+          <div><div class="dom">genesisredlight.com</div><div class="hd">See your before &amp; after in a scan</div></div>
+          <button class="ad-cta">Book Free Scan</button>
+        </div>
+        <div class="ad-actions"><span>&#128077; 1.2K</span><span>&#128172; 184</span><span>&#10148; Share</span></div>
+      </div>
+    </article>
+
+    <!-- 2. STOP GUESSING, GET SCANNED -->
+    <article class="ad">
+      <div class="ad-tag">Concept 2 · Stop Guessing, Get Scanned</div>
+      <div class="ad-fbhead">
+        <div class="ad-avatar">G</div>
+        <div class="ad-who"><b>Genesis Red Light</b><small>Sponsored · &#127757;</small></div>
+      </div>
+      <div class="ad-primary">The scale lies. <span class="hl">The scan doesn't.</span> Same week, two very different stories &#128071;</div>
+      <div class="ad-media">
+        <div class="scanlines"></div>
+        <div class="vs-wrap">
+          <div class="vs-row bad">
+            <div class="ic">&#9878;&#65039;</div>
+            <div class="txt"><b>What the scale said</b></div>
+            <div class="val">+2.0 lbs</div>
+          </div>
+          <div class="vs-row good">
+            <div class="ic">&#129516;</div>
+            <div class="txt"><b>What the scan said</b></div>
+            <div class="val">&minus;3.1 in · &minus;4 lb fat</div>
+          </div>
+        </div>
+      </div>
+      <div class="ad-foot">
+        <div class="ad-headbar">
+          <div><div class="dom">genesisredlight.com</div><div class="hd">Measure real fat loss, not water weight</div></div>
+          <button class="ad-cta">See Your Numbers</button>
+        </div>
+        <div class="ad-actions"><span>&#128077; 942</span><span>&#128172; 97</span><span>&#10148; Share</span></div>
+      </div>
+    </article>
+
+    <!-- 3. BODY AGE -->
+    <article class="ad">
+      <div class="ad-tag">Concept 3 · Body Age Fear → Fix</div>
+      <div class="ad-fbhead">
+        <div class="ad-avatar">G</div>
+        <div class="ad-who"><b>Genesis Red Light</b><small>Sponsored · &#127757;</small></div>
+      </div>
+      <div class="ad-primary">Your belly fat has an age. <span class="hl">Mine said 47. I'm 38.</span> Here's what 6 weeks of red light did to it.</div>
+      <div class="ad-media">
+        <div class="scanlines"></div>
+        <div class="stat-creative">
+          <div class="lbl">Estimated Body Age</div>
+          <div class="bigrow">
+            <span class="bignum old">47</span>
+            <span class="arrow">&rarr;</span>
+            <span class="bignum new">38</span>
+          </div>
+          <div class="sub">9 years reversed · visceral fat &minus;1.8 lb</div>
+        </div>
+      </div>
+      <div class="ad-foot">
+        <div class="ad-headbar">
+          <div><div class="dom">genesisredlight.com</div><div class="hd">What's your real body age?</div></div>
+          <button class="ad-cta">Find Out Free</button>
+        </div>
+        <div class="ad-actions"><span>&#128077; 2.1K</span><span>&#128172; 311</span><span>&#10148; Share</span></div>
+      </div>
+    </article>
+
+    <!-- 4. ANTI-OZEMPIC -->
+    <article class="ad">
+      <div class="ad-tag">Concept 4 · No Ozempic, No Surgery</div>
+      <div class="ad-fbhead">
+        <div class="ad-avatar">G</div>
+        <div class="ad-who"><b>Genesis Red Light</b><small>Sponsored · &#127757;</small></div>
+      </div>
+      <div class="ad-primary">Lose inches without needles, surgery, or downtime &mdash; <span class="hl">and a scan to prove it worked.</span></div>
+      <div class="ad-media">
+        <div class="scanlines"></div>
+        <div class="text-creative">
+          <div class="killer">NO OZEMPIC.<br>NO SURGERY.<br><em>JUST 15 MINUTES.</em></div>
+          <div class="timer">&#9201;&#65039; 15:00 &middot; then back to your day</div>
+        </div>
+      </div>
+      <div class="ad-foot">
+        <div class="ad-headbar">
+          <div><div class="dom">genesisredlight.com</div><div class="hd">Fat loss you can measure — no shortcuts</div></div>
+          <button class="ad-cta">Start Trial</button>
+        </div>
+        <div class="ad-actions"><span>&#128077; 1.7K</span><span>&#128172; 256</span><span>&#10148; Share</span></div>
+      </div>
+    </article>
+
+    <!-- 5. TRIAL OFFER -->
+    <article class="ad">
+      <div class="ad-tag">Concept 5 · The Trial Offer (CTA-led)</div>
+      <div class="ad-fbhead">
+        <div class="ad-avatar">G</div>
+        <div class="ad-who"><b>Genesis Red Light</b><small>Sponsored · &#127757;</small></div>
+      </div>
+      <div class="ad-primary">Come find out your real body age. <span class="hl">First session + full 3D body scan is on us.</span></div>
+      <div class="ad-media">
+        <div class="scanlines"></div>
+        <div class="offer-creative">
+          <div class="ribbon">New Member Trial</div>
+          <div class="deal">First Session <u>+</u> 3D Body Scan<br><span class="free">FREE</span></div>
+          <div class="strike">Normally <s>$79</s> · limited weekly spots</div>
+        </div>
+      </div>
+      <div class="ad-foot">
+        <div class="ad-headbar">
+          <div><div class="dom">genesisredlight.com</div><div class="hd">Claim your free baseline scan</div></div>
+          <button class="ad-cta">Claim Free Scan</button>
+        </div>
+        <div class="ad-actions"><span>&#128077; 3.4K</span><span>&#128172; 402</span><span>&#10148; Share</span></div>
+      </div>
+    </article>
+
+    <!-- 6. DATA DASHBOARD -->
+    <article class="ad">
+      <div class="ad-tag">Concept 6 · The Clinical Report</div>
+      <div class="ad-fbhead">
+        <div class="ad-avatar">G</div>
+        <div class="ad-who"><b>Genesis Red Light</b><small>Sponsored · &#127757;</small></div>
+      </div>
+      <div class="ad-primary">Most studios hand you a vibe. <span class="hl">We hand you this.</span> Your body, measured.</div>
+      <div class="ad-media">
+        <div class="scanlines"></div>
+        <div class="dash">
+          <div class="cell"><div class="k">Body Fat</div><div class="v red">24.1%</div></div>
+          <div class="cell"><div class="k">Visceral Fat</div><div class="v">3.2 lb</div></div>
+          <div class="cell"><div class="k">Health Risk</div><div class="gauge"><span class="needle"></span></div></div>
+          <div class="cell"><div class="k">Body Age</div><div class="v red">38</div></div>
+        </div>
+      </div>
+      <div class="ad-foot">
+        <div class="ad-headbar">
+          <div><div class="dom">genesisredlight.com</div><div class="hd">Get the full body composition report</div></div>
+          <button class="ad-cta">Get My Report</button>
+        </div>
+        <div class="ad-actions"><span>&#128077; 866</span><span>&#128172; 73</span><span>&#10148; Share</span></div>
+      </div>
+    </article>
+
+    <!-- 7. INCHES-LOST CAROUSEL -->
+    <article class="ad">
+      <div class="ad-tag">Concept 7 · Real Member Proof (Carousel)</div>
+      <div class="ad-fbhead">
+        <div class="ad-avatar">G</div>
+        <div class="ad-who"><b>Genesis Red Light</b><small>Sponsored · &#127757;</small></div>
+      </div>
+      <div class="ad-primary">Real members. Real scans. <span class="hl">Real inches gone.</span> Swipe &rarr;</div>
+      <div class="ad-media">
+        <div class="scanlines"></div>
+        <div class="silo-stage" style="gap:18px;">
+          <div class="silo">
+            <svg viewBox="0 0 100 150" style="height:150px; transform: scaleX(1.18); transform-origin:bottom center;"><use href="#bodyfig" class="fill-before"/></svg>
+            <span class="silo-cap">Week 0</span>
+          </div>
+          <div class="silo">
+            <svg viewBox="0 0 100 150" style="height:165px; transform: scaleX(1.08); transform-origin:bottom center;"><use href="#bodyfig" class="fill-after"/></svg>
+            <span class="silo-cap after">Week 4</span>
+          </div>
+          <div class="silo">
+            <svg viewBox="0 0 100 150" style="height:178px;"><use href="#bodyfig" class="fill-after"/></svg>
+            <span class="silo-cap after">Week 8</span>
+          </div>
+        </div>
+        <div class="tag-loss">Sarah · &minus;5.6 in total</div>
+      </div>
+      <div class="ad-foot">
+        <div class="ad-headbar">
+          <div><div class="dom">genesisredlight.com</div><div class="hd">See member transformations</div></div>
+          <button class="ad-cta">Start My Scan</button>
+        </div>
+        <div class="ad-actions"><span>&#128077; 2.8K</span><span>&#128172; 219</span><span>&#10148; Share</span></div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- ---------- LANDING PAGE CONCEPT ---------- -->
+  <div class="tfm-section-label">Trial funnel landing page concept (where the ad clicks land)</div>
+  <section class="lp">
+    <nav class="lp-nav">
+      <div class="lp-brand"><span class="dot"></span> GENESIS RED LIGHT</div>
+      <div class="lp-navcta">Book Free Scan</div>
+    </nav>
+    <div class="lp-hero">
+      <div>
+        <div class="eyebrow">Free New-Member Trial</div>
+        <h2>See the fat loss your <em>scale can't.</em></h2>
+        <p>Your first red light session comes with a full 3D Styku body scan — your real body fat, visceral fat, waist, and body age, measured. Then watch the numbers move.</p>
+        <ul class="lp-checks">
+          <li>15-minute sessions — no needles, no surgery, no downtime</li>
+          <li>3D body scan proof: inches, fat %, visceral fat, body age</li>
+          <li>Before &amp; after report you can actually see</li>
+        </ul>
+        <div class="lp-buttons">
+          <button class="lp-primary">Claim My Free Scan &rarr;</button>
+          <div class="lp-trust"><b>4.9&#9733;</b> from local members · limited weekly spots</div>
+        </div>
+      </div>
+      <div class="lp-visual">
+        <div class="vtitle">Your Genesis Scan — Before vs After</div>
+        <div class="lp-silo">
+          <svg viewBox="0 0 100 150" style="transform:scaleX(1.2); transform-origin:bottom center;"><use href="#bodyfig" class="fill-before"/></svg>
+          <svg viewBox="0 0 100 150"><use href="#bodyfig" class="fill-after"/></svg>
+        </div>
+        <div class="lp-metrics">
+          <div class="m"><div class="mv">&minus;4.2"</div><div class="ml">Waist</div></div>
+          <div class="m"><div class="mv">&minus;6 lb</div><div class="ml">Body Fat</div></div>
+          <div class="m"><div class="mv">&minus;9 yr</div><div class="ml">Body Age</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="lp-badges">
+      <div class="b"><b>3D Styku</b> body scanning</div>
+      <div class="b"><b>No</b> needles or surgery</div>
+      <div class="b"><b>15-min</b> sessions</div>
+      <div class="b"><b>Measured</b> before &amp; after</div>
+      <div class="b"><b>Local</b> &amp; in-person</div>
+    </div>
+  </section>
+
+  <div class="tfm-foot">Genesis Red Light · trial funnel creative mockup · concepts for review, not final art.</div>
+
+</div>
+</body>
+</html>
